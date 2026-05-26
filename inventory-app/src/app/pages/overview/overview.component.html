@@ -1,0 +1,34 @@
+<section class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 min-h-screen hero-grid">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center py-12 md:py-16">
+      <span class="inline-block px-4 py-1 rounded-full bg-indigo-100 text-indigo-700 text-sm font-semibold mb-4">Platform Overview</span>
+      <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+        An <span class="gradient-text">Intelligent</span> Electronics Platform
+      </h1>
+      <p class="text-lg text-slate-600 max-w-3xl mx-auto leading-relaxed">
+        SmartPick AI is not a generic store — it's an AI-powered recommendation and procurement platform built for smarter buying decisions, enterprise bulk orders, and personalized device selection.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+      @for (feature of features; track feature.title) {
+        <div class="usp-card bg-white/80 backdrop-blur-xl rounded-2xl p-8 border border-slate-200">
+          <div [class]="'w-12 h-12 rounded-xl bg-gradient-to-br ' + feature.gradient + ' flex items-center justify-center text-white text-xl mb-4'">
+            {{ feature.icon }}
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 mb-2">{{ feature.title }}</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">{{ feature.description }}</p>
+        </div>
+      }
+    </div>
+
+    <div class="bg-gradient-to-br from-slate-900 to-indigo-950 rounded-3xl p-10 md:p-14 text-white text-center ai-glow-strong">
+      <h2 class="text-2xl md:text-3xl font-bold mb-4">Ready for Smarter Shopping?</h2>
+      <p class="text-slate-300 mb-8 max-w-xl mx-auto">Explore AI-recommended products or talk to our intelligent assistant now.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a routerLink="/products" class="px-8 py-4 rounded-xl bg-white text-indigo-700 font-semibold hover:shadow-xl transition-all">Explore Products</a>
+        <a routerLink="/" fragment="bulk-order" class="px-8 py-4 rounded-xl border border-white/30 font-semibold hover:bg-white/10 transition-all">Bulk Pricing</a>
+      </div>
+    </div>
+  </div>
+</section>

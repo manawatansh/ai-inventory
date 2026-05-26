@@ -1,0 +1,10 @@
+@if (showStoreLayout) {
+  <app-navbar />
+}
+<app-toast />
+<router-outlet />
+@if (showStoreLayout) {
+  <app-footer />
+  <app-compare-tray />
+  <app-chatbot />
+}

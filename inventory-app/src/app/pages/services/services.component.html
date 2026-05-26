@@ -1,0 +1,34 @@
+<section class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-purple-50">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center py-12 mb-12">
+      <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-semibold mb-4">Premium Services</span>
+      <h1 class="text-4xl font-bold text-slate-900 mb-4">Guided <span class="gradient-text">Procurement</span></h1>
+      <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+        Beyond products — a full-service intelligent electronics experience for individuals and enterprises.
+      </p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+      @for (service of services; track service.title) {
+        <div
+          [class]="
+            service.highlight
+              ? 'usp-card rounded-2xl p-8 border-2 border-indigo-200 bg-gradient-to-br from-indigo-50 to-white'
+              : 'usp-card bg-white rounded-2xl p-8 border border-slate-200'
+          "
+        >
+          <span class="text-3xl mb-4 block">{{ service.icon }}</span>
+          <h3 class="text-xl font-bold text-slate-900 mb-3">{{ service.title }}</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">{{ service.description }}</p>
+        </div>
+      }
+    </div>
+    <div class="text-center">
+      <a routerLink="/" fragment="bulk-order" class="inline-block px-8 py-4 rounded-xl gradient-btn text-white font-semibold mr-4 mb-4 sm:mb-0">
+        Request Bulk Quote
+      </a>
+      <a routerLink="/products" class="inline-block px-8 py-4 rounded-xl border-2 border-indigo-200 text-indigo-700 font-semibold">
+        Browse AI Picks
+      </a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+<section id="bulk-order" class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-br from-slate-900 via-indigo-950 to-purple-950"></div>
+  <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 30% 40%, rgba(59,130,246,0.4) 0%, transparent 50%);"></div>
+
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+      <div class="text-white">
+        <span class="inline-block px-4 py-1 rounded-full bg-white/10 text-cyan-300 text-sm font-medium mb-4 border border-white/20">
+          Enterprise & Bulk
+        </span>
+        <h2 class="text-3xl md:text-4xl font-bold mb-4">Special Pricing for Bulk Orders</h2>
+        <p class="text-slate-300 mb-6 leading-relaxed">
+          Get exclusive pricing on enterprise and bulk purchases. Best wholesale rates for businesses, institutions, and resellers.
+        </p>
+        <ul class="space-y-3 text-slate-300">
+          <li class="flex items-start gap-3">
+            <span class="text-cyan-400">◆</span>
+            Dedicated executive support for bulk electronics procurement
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-cyan-400">◆</span>
+            Custom quotes for institutions, startups, and resellers
+          </li>
+          <li class="flex items-start gap-3">
+            <span class="text-cyan-400">◆</span>
+            Fast executive follow-up within 24 hours
+          </li>
+        </ul>
+      </div>
+
+      <div class="bg-white/10 backdrop-blur-xl rounded-2xl p-8 border border-white/20">
+        @if (submitted) {
+          <div class="text-center py-8 text-white">
+            <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-green-500/20 flex items-center justify-center text-2xl">✓</div>
+            <h3 class="text-xl font-bold mb-2">Inquiry Received!</h3>
+            <p class="text-slate-300">Our executive team will contact you within 24 hours with custom bulk pricing.</p>
+          </div>
+        } @else {
+          <h3 class="text-xl font-bold text-white mb-6">Request Bulk Pricing</h3>
+          @if (error) {
+            <p class="mb-3 p-3 rounded-xl bg-red-500/20 border border-red-400/40 text-red-100 text-sm">{{ error }}</p>
+          }
+          <form (ngSubmit)="onSubmit()" class="space-y-3">
+            <input type="text" [(ngModel)]="company" name="company" placeholder="Company / Institution" required class="bulk-input" />
+            <input type="text" [(ngModel)]="contactName" name="contactName" placeholder="Contact Name" required class="bulk-input" />
+            <input type="email" [(ngModel)]="email" name="email" placeholder="Business Email" required class="bulk-input" />
+            <input type="tel" [(ngModel)]="phone" name="phone" placeholder="Phone" required class="bulk-input" />
+            <input type="text" [(ngModel)]="productInterest" name="productInterest" placeholder="Products Interested In" required class="bulk-input" />
+            <input type="text" [(ngModel)]="quantity" name="quantity" placeholder="Estimated Quantity" required class="bulk-input" />
+            <textarea [(ngModel)]="message" name="message" placeholder="Additional requirements" rows="2" class="bulk-input resize-none"></textarea>
+            <button type="submit" [disabled]="loading" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all disabled:opacity-60 disabled:cursor-not-allowed">
+              {{ loading ? 'Submitting...' : 'Get Bulk Quote →' }}
+            </button>
+          </form>
+        }
+      </div>
+    </div>
+  </div>
+</section>

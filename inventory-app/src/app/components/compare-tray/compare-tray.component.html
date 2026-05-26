@@ -1,0 +1,23 @@
+@if (compareService.items().length > 0) {
+  <div class="fixed bottom-24 left-4 right-4 md:left-auto md:right-24 md:max-w-md z-40 bg-white rounded-2xl border border-indigo-200 shadow-xl ai-glow p-4">
+    <div class="flex justify-between items-center mb-3">
+      <span class="text-sm font-bold text-slate-900">Smart Compare ({{ compareService.items().length }}/3)</span>
+      <button type="button" class="text-xs text-slate-500 hover:text-red-500" (click)="compareService.clear()">Clear</button>
+    </div>
+    <ul class="space-y-2 mb-3 max-h-32 overflow-y-auto">
+      @for (p of compareService.items(); track p.id) {
+        <li class="flex justify-between items-center text-sm">
+          <span class="text-slate-700 truncate">{{ p.name }}</span>
+          <button type="button" class="text-red-400 ml-2" (click)="remove(p.id)">×</button>
+        </li>
+      }
+    </ul>
+    <button
+      type="button"
+      (click)="askAiCompare()"
+      class="w-full py-2 rounded-lg gradient-btn text-white text-sm font-semibold"
+    >
+      Ask AI to Compare
+    </button>
+  </div>
+}

@@ -1,0 +1,68 @@
+@reference "tailwindcss";
+
+.support-card {
+  @apply bg-white/80 backdrop-blur-xl p-10 lg:p-12 rounded-[2.5rem] border border-slate-200/60 transition-all duration-500 hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] hover:-translate-y-2 relative overflow-hidden;
+  min-height: 520px;
+}
+
+.icon-box-large {
+  @apply w-16 h-16 rounded-2xl flex items-center justify-center shadow-sm transition-all duration-500 group-hover:scale-110;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle background glow for cards */
+.support-card::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  right: -20%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, currentColor 0%, transparent 70%);
+  opacity: 0.03;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.support-card:hover::before {
+  opacity: 0.08;
+}
+
+/* Specific card accents */
+.support-card.bg-blue-50\/20 {
+  @apply border-blue-100/50;
+  color: #3b82f6; /* Used for the ::before glow */
+}
+
+.support-card.bg-purple-50\/20 {
+  @apply border-purple-100/50;
+  color: #a855f7;
+}
+
+.support-card.bg-teal-50\/20 {
+  @apply border-teal-100/50;
+  color: #0d9488;
+}
+
+/* Hover effects for contact details */
+.support-card div[class*="border-t"] p {
+  transition: transform 0.3s ease;
+}
+
+.support-card:hover div[class*="border-t"] p:first-child {
+  transform: translateX(4px);
+}

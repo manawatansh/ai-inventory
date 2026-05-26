@@ -1,0 +1,80 @@
+@if (chatbot.isOpen()) {
+  <div class="fixed bottom-24 right-6 w-[calc(100%-3rem)] sm:w-96 bg-white rounded-2xl shadow-2xl border border-indigo-200 z-50 flex flex-col max-h-[32rem] chatbot-glow">
+    <div class="gradient-btn text-white px-4 py-3 rounded-t-2xl flex justify-between items-center">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-lg bg-white/20 flex items-center justify-center text-sm">✦</span>
+        <div>
+          <span class="font-bold block text-sm">AI Shopping Assistant</span>
+          <span class="text-[10px] text-white/80">Powered by Gemini AI</span>
+        </div>
+      </div>
+      <button type="button" class="text-white/80 hover:text-white p-1" (click)="toggle()" aria-label="Close">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <div
+      #messagesContainer
+      class="flex-1 overflow-y-auto p-4 space-y-3 min-h-[220px] max-h-[280px] bg-gradient-to-b from-indigo-50/50 to-white scroll-smooth"
+    >
+      @for (msg of messages; track $index) {
+        <div [class]="msg.role === 'user' ? 'flex justify-end' : 'flex justify-start'">
+          @if (msg.role === 'bot') {
+            <span class="w-6 h-6 rounded-md gradient-btn text-white text-[10px] flex items-center justify-center mr-2 flex-shrink-0 mt-1">AI</span>
+          }
+          <div
+            [class]="
+              msg.role === 'user'
+                ? 'bg-indigo-600 text-white rounded-2xl rounded-br-sm px-4 py-2.5 max-w-[80%] text-sm whitespace-pre-wrap'
+                : 'bg-white border border-slate-100 text-slate-800 rounded-2xl rounded-bl-sm px-4 py-2.5 max-w-[80%] text-sm shadow-sm whitespace-pre-wrap'
+            "
+          >
+            {{ msg.text }}
+          </div>
+        </div>
+      }
+      @if (chatbot.loading()) {
+        <div class="flex justify-start items-center gap-2">
+          <span class="w-6 h-6 rounded-md gradient-btn text-white text-[10px] flex items-center justify-center flex-shrink-0">AI</span>
+          <div class="bg-white border border-slate-100 rounded-2xl rounded-bl-sm px-4 py-3 shadow-sm flex items-center gap-1.5">
+            <span class="w-2 h-2 bg-indigo-400 rounded-full animate-bounce [animation-delay:0ms]"></span>
+            <span class="w-2 h-2 bg-indigo-400 rounded-full animate-bounce [animation-delay:150ms]"></span>
+            <span class="w-2 h-2 bg-indigo-400 rounded-full animate-bounce [animation-delay:300ms]"></span>
+            <span class="text-xs text-slate-500 ml-1">AI is thinking...</span>
+          </div>
+        </div>
+      }
+    </div>
+    @if (error) {
+      <p class="px-4 py-2 text-xs text-red-600 bg-red-50 border-t border-red-100">{{ error }}</p>
+    }
+    <form (ngSubmit)="send()" class="p-3 border-t border-slate-100 flex gap-2 bg-white rounded-b-2xl">
+      <input
+        type="text"
+        [(ngModel)]="input"
+        name="chatInput"
+        placeholder="e.g. Best camera phone under ₹80k?"
+        [disabled]="chatbot.loading()"
+        class="flex-1 px-3 py-2.5 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-60"
+      />
+      <button
+        type="submit"
+        [disabled]="chatbot.loading()"
+        class="px-4 py-2.5 rounded-xl gradient-btn text-white text-sm font-semibold disabled:opacity-60"
+      >
+        {{ chatbot.loading() ? '...' : 'Send' }}
+      </button>
+    </form>
+  </div>
+}
+
+<button
+  type="button"
+  (click)="toggle()"
+  class="fixed bottom-6 right-6 z-50 flex items-center gap-2 pl-4 pr-5 py-3 rounded-full gradient-btn text-white shadow-lg chatbot-glow transition-transform hover:scale-105"
+  aria-label="Open AI Shopping Assistant"
+>
+  <span class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-sm font-bold">✦</span>
+  <span class="font-semibold text-sm hidden sm:inline">AI Assistant</span>
+</button>

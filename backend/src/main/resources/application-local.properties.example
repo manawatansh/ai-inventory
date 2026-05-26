@@ -1,0 +1,2 @@
+# Copy to application-local.properties and set your key (do not commit real keys)
+openrouter.api.key=your-openrouter-api-key-here

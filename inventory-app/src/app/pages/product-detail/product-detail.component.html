@@ -1,0 +1,100 @@
+<section class="pt-24 pb-16 px-4 sm:px-6 lg:px-8 min-h-screen bg-gradient-to-b from-slate-50 to-white">
+  <div class="max-w-7xl mx-auto">
+    @if (product) {
+      <a [routerLink]="['/products', product.categorySlug]" class="text-indigo-600 font-medium hover:underline mb-6 inline-block">
+        ← Back to {{ product.category }}
+      </a>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
+        <div>
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-slate-200 mb-4 ai-glow">
+            <img [src]="product.images[selectedImageIndex]" [alt]="product.name" class="w-full h-full object-cover" />
+          </div>
+          @if (product.images.length > 1) {
+            <div class="flex gap-3 overflow-x-auto">
+              @for (img of product.images; track $index) {
+                <button type="button" (click)="selectImage($index)" [class]="selectedImageIndex === $index ? 'ring-2 ring-indigo-500' : 'opacity-70'" class="flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border border-slate-200">
+                  <img [src]="img" [alt]="product.name" class="w-full h-full object-cover" />
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <div>
+          <div class="flex flex-wrap gap-2 mb-3">
+            @for (badge of product.aiBadges; track badge) {
+              <app-ai-badge [badge]="badge" />
+            }
+          </div>
+          <div class="flex flex-wrap items-center gap-3 mb-2">
+            <span class="text-sm font-medium text-indigo-600 uppercase">{{ product.brand ?? product.category }}</span>
+            @if (product.rating) {
+              <span class="text-sm text-amber-600 font-semibold">★ {{ product.rating }} / 5</span>
+            }
+            @if (product.stock !== undefined) {
+              <span class="text-xs px-2 py-0.5 rounded-full bg-green-50 text-green-700 border border-green-200">{{ product.stock }} in stock</span>
+            }
+          </div>
+          <h1 class="text-3xl md:text-4xl font-bold text-slate-900 mb-4">{{ product.name }}</h1>
+          <p class="text-4xl font-bold gradient-text mb-2">{{ product.price | currency:'INR':'symbol':'1.0-0' }}</p>
+          @if (product.ram || product.storage) {
+            <p class="text-sm text-slate-500 mb-4">{{ product.ram }} RAM · {{ product.storage }}</p>
+          }
+          <p class="text-slate-600 leading-relaxed mb-6">{{ product.description }}</p>
+
+          <div class="flex flex-wrap gap-3 mb-6">
+            <button type="button" (click)="openOrderModal()" class="px-8 py-3.5 rounded-xl gradient-btn text-white font-semibold hover:scale-105 transition-transform">
+              Place Order
+            </button>
+            <button type="button" (click)="addToCompare()" class="px-6 py-3.5 rounded-xl border-2 border-indigo-200 text-indigo-700 font-semibold hover:bg-indigo-50">
+              Compare
+            </button>
+            <button type="button" (click)="askAiAboutProduct()" class="px-6 py-3.5 rounded-xl bg-indigo-50 text-indigo-700 font-semibold border border-indigo-100">
+              ✦ Ask AI
+            </button>
+          </div>
+
+          <p class="text-xs text-slate-500 mb-8 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-green-500"></span>
+            Fast executive support — our team contacts you after every order
+          </p>
+
+          <div class="mb-8">
+            <h2 class="text-xl font-bold text-slate-900 mb-4">Key Features</h2>
+            <ul class="space-y-2">
+              @for (feature of product.features; track feature) {
+                <li class="flex items-start gap-2 text-slate-600 text-sm">
+                  <span class="text-indigo-500">✦</span>{{ feature }}
+                </li>
+              }
+            </ul>
+          </div>
+
+          <div>
+            <h2 class="text-xl font-bold text-slate-900 mb-4">Specifications</h2>
+            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+              @for (spec of specEntries; track spec.key) {
+                <div class="flex border-b border-slate-100 last:border-0">
+                  <div class="w-1/3 px-4 py-3 bg-indigo-50/50 font-medium text-slate-700 text-sm">{{ spec.key }}</div>
+                  <div class="flex-1 px-4 py-3 text-slate-600 text-sm">{{ spec.value }}</div>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-12">
+        <app-ai-assistant-panel [product]="product" />
+      </div>
+
+      <app-order-modal [product]="product" [open]="orderModalOpen" (closed)="closeOrderModal()" />
+    } @else {
+      <div class="text-center py-16">
+        <h1 class="text-2xl font-bold mb-4">Product Not Found</h1>
+        <a routerLink="/products" class="px-6 py-3 rounded-lg gradient-btn text-white font-semibold inline-block">Browse Catalog</a>
+      </div>
+    }
+  </div>
+</section>

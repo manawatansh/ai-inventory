@@ -1,0 +1,88 @@
+@if (open) {
+  <div
+    class="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[100]"
+    (click)="onBackdropClick()"
+  >
+    <div
+      class="bg-white rounded-2xl max-w-lg w-full p-8 shadow-2xl"
+      (click)="$event.stopPropagation()"
+    >
+      @if (submitted) {
+        <div class="text-center py-4">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-green-100 flex items-center justify-center">
+            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 mb-2">Order Placed!</h2>
+          <p class="text-slate-600 mb-2">
+            Order placed successfully. Our executive will contact you soon.
+          </p>
+          <p class="text-sm text-indigo-600 mb-6">Fast executive support — typically within 24 hours.</p>
+          <button
+            type="button"
+            class="w-full py-3 rounded-lg gradient-btn text-white font-semibold"
+            (click)="close()"
+          >
+            Close
+          </button>
+        </div>
+      } @else {
+        <h2 class="text-2xl font-bold text-slate-900 mb-6">Place Order</h2>
+        <p class="text-sm text-slate-500 mb-4">Ordering: <strong>{{ product.name }}</strong> ({{ product.price | currency:'INR':'symbol':'1.0-0' }})</p>
+        @if (error) {
+          <p class="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">{{ error }}</p>
+        }
+        <form (ngSubmit)="onSubmit()" class="space-y-4">
+          <input
+            type="text"
+            [(ngModel)]="name"
+            name="name"
+            placeholder="Full Name"
+            required
+            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <input
+            type="email"
+            [(ngModel)]="email"
+            name="email"
+            placeholder="Email"
+            required
+            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <input
+            type="tel"
+            [(ngModel)]="phone"
+            name="phone"
+            placeholder="Phone"
+            required
+            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <input
+            type="number"
+            [(ngModel)]="quantity"
+            name="quantity"
+            placeholder="Quantity"
+            min="1"
+            required
+            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+          />
+          <textarea
+            [(ngModel)]="message"
+            name="message"
+            placeholder="Message (optional)"
+            rows="3"
+            class="w-full px-4 py-3 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 resize-none"
+          ></textarea>
+          <button
+            type="submit"
+            [disabled]="loading"
+            class="w-full py-4 rounded-lg gradient-btn text-white font-semibold transition-transform hover:scale-[1.02] disabled:opacity-60 disabled:cursor-not-allowed"
+          >
+            {{ loading ? 'Submitting...' : 'Submit Order' }}
+          </button>
+        </form>
+      }
+    </div>
+  </div>
+}
